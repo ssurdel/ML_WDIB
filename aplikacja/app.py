@@ -56,3 +56,8 @@ input_df = pd.DataFrame([{
 if submitted:
     out = predict(model, input_df)
     st.success(f"Przewidywany roczny koszt ubezpieczenia: **{out:,.2f} $**")
+if submitted:
+    if out > 13270.422265:
+        st.warning(f"Twój przewidywany koszt, {out}, jest wyższy od średniej")
+    else:
+        st.info(f"Twój przewidywany koszt, {out}, jest niewiększy od średniej")
